@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gathanfr Hub | منصة الإبداع</title>
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --bg: #050505;
+            --card-bg: #111111;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* تأثير الخلفية المتحركة */
+        .bg-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            filter: blur(150px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 10s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-50%, -50%); }
+            to { transform: translate(50%, 50%); }
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.8);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        p { color: #888; font-size: 0.9rem; }
+
+        .input-group {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: var(--primary);
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+            font-family: monospace;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+
+        button {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(112, 0, 255, 0.4);
+        }
+
+        .status-msg {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            min-height: 20px;
+        }
+
+        /* أيقونة الإبداع */
+        .logo {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <div class="logo">🚀</div>
+        <h1>Gathanfr Hub</h1>
+        <p>مرحباً بك في فضائك الخاص، أدخل التوكن للبدء.</p>
+
+        <div class="input-group">
+            <input type="password" id="userToken" placeholder="PA-Token: ************">
+        </div>
+
+        <button onclick="deploy()">تفعيل الأنظمة</button>
+
+        <div id="msg" class="status-msg"></div>
+    </div>
+
+    <script>
+        function deploy() {
+            const token = document.getElementById('userToken').value;
+            const msg = document.getElementById('msg');
+            
+            if(token.length < 10) {
+                msg.style.color = "#ff4444";
+                msg.innerText = "❌ التوكن غير صالح أو قصير جداً!";
+            } else {
+                localStorage.setItem('saved_token', token);
+                msg.style.color = "#00ff00";
+                msg.innerText = "✅ تم الربط بنجاح.. الأنظمة مستعدة للعمل!";
+                
+                // إضافة تأثير حركي عند النجاح
+                document.querySelector('.container').style.borderColor = "#00ff00";
+            }
+        }
+    </script>
+</body>
+</html>
+
